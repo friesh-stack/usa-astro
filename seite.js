@@ -1,6 +1,6 @@
 "use strict";
 const $=i=>document.getElementById(i),merk=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},hol=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-let L=0;{const g=hol("us_sprache"),i=SPRACHE.indexOf((navigator.language||"en").slice(0,2));L=g!==null&&/^[0-4]$/.test(g)?+g:Math.max(0,i)}
+let L=0;{const g=hol("us_sprache"),i=SPRACHE.indexOf((navigator.language||"en").slice(0,2));L=document.documentElement.dataset.l?+document.documentElement.dataset.l:g!==null&&/^[0-4]$/.test(g)?+g:Math.max(0,i)}
 const t=a=>a[L]??a[0],w=k=>t(W[k]),sym=s=>`<span class="gl" aria-hidden="true">${s}\uFE0E</span>`,ZS=[...ZG],dat=(d,o,z)=>new Date(d).toLocaleDateString(LOK[L],z?{...o,timeZone:z}:o),gross=s=>s[0].toUpperCase()+s.slice(1);
 const heuteISO=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 let jetzt=himmel(Date.now()),zeichen=null,natal=null,filter="";{const g=hol("us_zeichen");if(g!==null&&/^\d+$/.test(g)&&+g<12)zeichen=+g}

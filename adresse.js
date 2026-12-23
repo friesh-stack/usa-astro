@@ -1,0 +1,5 @@
+/* Eigene Adresse je Sprache: beim Umschalten Adresse, Titel und Fragen mitziehen; Sprungmarken trotz <base> */
+(()=>{const h=document.documentElement,D=JSON.parse(document.getElementById("sprachadressen").textContent);let cur=h.lang.slice(0,2);
+new MutationObserver(()=>{const l=h.lang.slice(0,2);if(l===cur||!D[l])return;cur=l;try{history.replaceState(null,"",D[l]+location.search+location.hash)}catch(e){}
+ fetch(D[l]).then(r=>r.text()).then(t=>{if(cur!==l)return;const d=new DOMParser().parseFromString(t,"text/html"),f=d.getElementById("fragen");if(f)document.getElementById("fragen").innerHTML=f.innerHTML;document.title=d.title}).catch(()=>{})}).observe(h,{attributes:true,attributeFilter:["lang"]});
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;const z=document.getElementById(a.getAttribute("href").slice(1));if(!z)return;e.preventDefault();history.pushState(null,"",location.pathname+location.search+a.getAttribute("href"));z.scrollIntoView()})})();
