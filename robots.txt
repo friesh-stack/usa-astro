@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://usa-astro.com/sitemap.xml

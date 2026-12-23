@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USA-ASTRO: Astrology in America, event map, star map and daily horoscope</title>
+<meta name="description" content="The sky over America right now, a map of astrology events and star parties, your own astrocartography map, daily horoscope, the birth chart of the USA and every full moon by name. In English and Spanish.">
+<meta name="theme-color" content="#050914"><link rel="canonical" href="https://usa-astro.com/">
+<link rel="preload" as="image" href="bild/erde.webp?v=1"><link rel="stylesheet" href="stil.css?v=3">
+</head>
+<body>
+<div class="himmel" aria-hidden="true"><i></i></div>
+<header><div class="in"><a class="logo" href="#jetzt">USA<span>★</span>ASTRO</a>
+<nav><a href="#karte" data-w="nKarte"></a><a href="#linien" data-w="nLin"></a><a href="#horoskop" data-w="nZei"></a><a href="#usa" data-w="nUsa"></a><a href="#monde" data-w="nMond"></a><a href="#geschichte" data-w="nGes"></a></nav>
+<div class="spr" id="spr"><button data-l="0" lang="en">English</button><button data-l="1" lang="es">Español</button><span class="weitere"><button data-l="2" lang="de" aria-label="Deutsch">DE</button><button data-l="3" lang="fr" aria-label="Français">FR</button><button data-l="4" lang="it" aria-label="Italiano">IT</button></span></div></div></header>
+<main>
+<section class="hero" id="jetzt"><div class="erde" id="erde" aria-hidden="true"><div class="flug"><img src="bild/erde.webp?v=1" alt="" width="2000" height="1182"><canvas id="ce"></canvas></div></div>
+<div class="oben"><h1 data-w="titel"></h1><p id="jText"></p><div class="kn"><a class="btn" href="#karte" data-w="zuKarte"></a><a class="btn zwei" href="#linien" data-w="zuLin"></a></div></div>
+<div class="unten"><p class="klein" data-w="linienJ"></p><ul id="plan"></ul></div><button class="halt" id="halt" type="button"></button></section>
+
+<section class="band" id="karte"><div class="in"><div class="kopf"><h2 data-w="karteT"></h2><p data-w="karteP"></p></div>
+<div class="filter" id="filter" role="group"><button data-f="" data-w="fAlle"></button><button data-f="a" data-w="fAst"></button><button data-f="s" data-w="fSky"></button><button data-f="o" data-w="fOrt"></button></div>
+<div class="kwrap"><div class="kbox"><div class="kk" id="k1"></div></div><div class="info" id="info" aria-live="polite"></div></div>
+<h3 data-w="termine"></h3><ol class="liste" id="liste"></ol><h3 data-w="orte"></h3><ul class="liste" id="oliste"></ul><p class="klein stand" data-w="stand"></p></div></section>
+
+<section class="band" id="linien"><div class="in"><div class="kopf"><h2 data-w="linT"></h2><p data-w="linP"></p></div>
+<form id="form"><label><span data-w="gDat"></span><input type="date" id="gDat" min="1900-01-01" max="2099-12-31" value="1985-06-15" required></label><label><span data-w="gZeit"></span><input type="time" id="gZeit" value="08:00" required></label><label><span data-w="gZone"></span><select id="gZone"></select></label><button class="btn" data-w="gLos"></button></form><p class="klein" id="gText"></p>
+<div class="kwrap"><div class="kbox"><div class="kk" id="k2"></div></div><div class="info" id="stadt" aria-live="polite"></div></div>
+<h3 data-w="stT"></h3><ul class="themen" id="themen"></ul></div></section>
+
+<section class="band" id="horoskop"><div class="in"><div class="zeitung"><p class="zk"><span id="zDat"></span><span data-w="zUnter"></span></p><h2 class="masthead" data-w="zName"></h2><div class="zrow"><div><h3 class="zt" data-w="zWahl"></h3><div class="zz" id="zz"></div><article id="zText" aria-live="polite"></article></div><aside><h3 class="zt" data-w="zHim"></h3><div id="zHim"></div><h3 class="zt" data-w="zPfl"></h3><div id="zPfl"></div></aside></div></div></div></section>
+
+<section class="band foto" id="usa"><div class="bg neb" aria-hidden="true"></div><small class="ki">ESA/Webb, NASA &amp; CSA, P. Zeidler, E. Sabbi, A. Nota</small><div class="in"><div class="kopf"><h2 data-w="uT"></h2><p data-w="uP"></p></div><div class="urow"><svg id="urad" viewBox="0 0 640 640" role="img"></svg><div><p class="klein" data-w="uInnen"></p><h3 data-w="uJetzt"></h3><ul id="uAsp"></ul><h3 data-w="uUr"></h3><p data-w="uUrP"></p><p class="daten" id="uUr"></p></div></div></div></section>
+
+<section class="band foto" id="monde"><div class="bg car" aria-hidden="true"></div><small class="ki">ESA/Webb, NASA &amp; CSA, M. Reiter</small><div class="in"><div class="kopf"><h2 data-w="mT"></h2><p data-w="mP"></p></div><ul class="monde" id="ml"></ul></div></section>
+
+<section class="band foto" id="geschichte"><div class="bg wue" aria-hidden="true"></div><small class="ki">3D</small><div class="in"><div class="kopf"><h2 data-w="gT"></h2></div><ol class="zeit" id="gl"></ol></div></section>
+</main>
+<footer><div class="in"><p data-w="hin"></p><div><a href="rechtliches.html" data-w="recht"></a><a id="lEu" href="https://eu-astro.com/en/" data-w="eu"></a><a href="https://india-astro.com/" data-w="ind"></a><a href="https://eu-astro.com/china/" data-w="chi"></a><a id="lBur" href="https://myburano.com/burano/?lang=en" rel="noopener" data-w="bur"></a></div></div></footer>
+<script src="astronomy.js?v=1"></script><script src="geo.js?v=1"></script><script src="texte.js?v=2"></script><script src="orte.js?v=1"></script><script src="rechnen.js?v=1"></script><script src="seite.js?v=4"></script><script src="zaehler.js" defer></script>
+</body>
+</html>
